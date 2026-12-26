@@ -1,0 +1,598 @@
+
+\documentclass[11pt,reqno]{amsart}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\emergencystretch=1.5em
+\raggedbottom
+\hypersetup{
+  pdftitle={Freitas and Gama's (2025) Growing Gap Conjecture Holds for Convex Domains},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\DeclareMathOperator{\Tr}{Tr}
+\makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
+
+\title[The growing gap conjecture for convex domains]{Freitas and Gama's (2025) Growing Gap Conjecture Holds for Convex Domains}
+\author{Dave Goel}
+\subjclass[2020]{Primary 35P15; Secondary 35P20, 35J05, 47A75}
+\keywords{Dirichlet eigenvalues, Neumann eigenvalues, eigenvalue inequalities, convex domains, eigenvalue counting function, plane waves, sets of finite perimeter}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25661362}{December 26, 2026, 16:35 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/JMRZQ.SLGXT}{mathpreprints.org/JMRZQ.SLGXT}
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+List the Dirichlet eigenvalues $\lambda_j$ and, when the Neumann spectrum is discrete, the Neumann eigenvalues $\mu_j$ of the Laplacian on a bounded domain in increasing order with multiplicity.
+Freitas and Gama conjectured in 2025 that the Neumann index can run ahead of the Dirichlet index by a growing amount $p$ while $\mu_{j+p}\le\lambda_j$ still holds for every $j$: by a constant times $j^{1-1/d}$ on every bounded domain in dimension $d$, with a constant depending only on $d$ (Conjecture 1), and by an absolute constant times $P\sqrt{j/(\pi V)}$ on every convex planar domain of perimeter $P$ and area $V$ (Conjecture 2).
+We prove Conjecture 2, and Conjecture 1 for convex domains, both with strict inequality.
+More precisely, for every bounded nonempty open convex set of volume $V$ and surface area $P$ in dimension $d\ge2$ and every $j\ge1$ we have $\mu_{j+p}<\lambda_j$ with $p=\lfloor c'_dP(j/V)^{1-1/d}\rfloor$, where $c'_d>0$ depends only on $d$.
+The power of $j$ is optimal.
+The inequality follows from a bound for the counts on these sets: at every energy $k^2\ge\lambda_1$, $k>0$, the number of Neumann eigenvalues strictly below $k^2$ exceeds the number of Dirichlet eigenvalues at most $k^2$ by at least $c_dPk^{d-1}$, where $c_d>0$ depends only on $d$.
+Conjecture 1 for arbitrary bounded domains remains open.
+On more general sets the Neumann count is the rank of the spectral projection of the Neumann Laplacian strictly below $k^2$, which may be infinite.
+With this count, for each fixed bounded nonempty open set of finite perimeter the difference is at least a positive constant times $k^{d-1}$ at all frequencies $k>0$, with a constant depending on the set.
+For fixed $H>0$ and every bounded nonempty open set of volume $V$ between two parallel hyperplanes at distance $H/k$ the difference is at least $c_{d,H}Vk^d$, where $c_{d,H}>0$ depends only on $d$ and $H$.
+The proof estimates the trace norm of the plane-wave operator of Safarov by pairing its boundary representation with its volume representation.
+Removing directions close to tangency converts this estimate into a lower bound for the number of its positive eigenvalues.\footnotemark[2]
+\end{abstract}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JMRZQ.SLGXT}{mathpreprints.org/JMRZQ.SLGXT} and \href{https://github.com/david44hello/paper_growing_gap_convex_domains/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-12-26, 16:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25661362}{doi:10.5281/zenodo.25661362} (latest \href{https://doi.org/10.5281/zenodo.25661361}{25661361}) \textperiodcentered{} \href{https://github.com/david44hello/paper_growing_gap_convex_domains/tree/v1}{GitHub v1}
+\end{itemize}}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction and results}
+
+List the Dirichlet eigenvalues of the Laplacian on a bounded domain in $\mathbb R^d$, $d\ge2$, as
+$\lambda_1\le\lambda_2\le\cdots$ and the Neumann eigenvalues as $\mu_1\le\mu_2\le\cdots$, with multiplicity,
+whenever the Neumann spectrum is discrete, as it is on convex sets. In the plane $\sqrt{\lambda_j}$ and $\sqrt{\mu_j}$ are, up to a
+common factor, the frequencies of a drum with fixed edge and with free edge.
+How far can the Neumann index run ahead of the Dirichlet index while the Neumann eigenvalue is still
+the smaller one? Write $\omega_m$ for the volume of the unit ball in $\mathbb R^m$. Freitas and Gama \cite[pp.~4--5]{FG}
+proposed two answers in 2025, for all $j\ge1$. We call $p$ the shift.
+\begin{itemize}[leftmargin=1.5em]
+\item \textbf{Conjecture 1.} On every bounded domain in $\mathbb R^d$ we have $\mu_{j+p}\le\lambda_j$ with
+$p=\lfloor C_d\frac{d\omega_{d-1}}{2\omega_d^{1-2/d}}\,j^{1-1/d}\rfloor$, where $C_d\in(0,1]$ depends only on $d$.
+Furthermore, the power $1-1/d$ cannot be increased.
+\item \textbf{Conjecture 2.} On every bounded convex planar domain of perimeter $P$ and area $V$ we have
+$\mu_{j+p}\le\lambda_j$ with $p=\lfloor CP\sqrt{j/(\pi V)}\rfloor$, where $C\in(0,1)$ is an absolute constant.
+\end{itemize}
+We prove Conjecture~2, and we prove Conjecture~1 for convex domains, both with strict inequality.
+For arbitrary bounded domains Conjecture~1 remains open.
+
+Throughout, $U\subset\mathbb R^d$ is bounded, open and nonempty,
+$d\ge2$. Write $V=|U|$ and $P=|D{\bf1}_U|(\mathbb R^d)$ for
+volume and perimeter. Thus $P$ is the total variation of the distributional gradient of the indicator
+function of $U$, and $U$ has finite perimeter if $P<\infty$. On convex sets $P$ is surface area.
+The Dirichlet and Neumann Laplacians are defined by the energy
+form on $H^1_0(U)$ and $H^1(U)$ respectively. List eigenvalues
+with multiplicity as above, starting with $\lambda_1>0$ for Dirichlet
+and, when the Neumann spectrum is discrete, $\mu_1=0$ for
+Neumann. Denote by $N_D^{\le}(E)$ and $N_N^{<}(E)$ the ranks
+of the spectral projections of the Dirichlet Laplacian on $[0,E]$ and of the Neumann Laplacian on $[0,E)$.
+The latter can be infinite. On bounded convex sets both ranks count eigenvalues with multiplicity. Put
+\[
+         G_U(k)=N_N^{<}(k^2)-N_D^{\le}(k^2),\qquad k>0.
+\]
+
+\begin{theorem}\label{main}
+For every bounded nonempty open convex set $U$ in dimension
+$d\ge2$ we have
+\[
+   G_U(k)\ge c_d P k^{d-1}\qquad(k^2\ge\lambda_1,\ k>0).
+\]
+In particular, for every positive integer $j$,
+\[
+             \mu_{j+\lfloor c'_d P(j/V)^{1-1/d}\rfloor}<\lambda_j .
+\]
+Both constants are positive and depend only on dimension.
+\end{theorem}
+
+In dimension two take $C=\min(1/2,\sqrt{\pi}\,c'_2)$.
+Then $\mu_{j+p}<\lambda_j$ holds with $p=\lfloor CP\sqrt{j/(\pi V)}\rfloor$
+for every $j$. This proves Freitas and Gama's Conjecture~2
+\cite[pp.~4--5]{FG} with strict inequality. In any dimension,
+isoperimetry gives $P\ge d\omega_d^{1/d}V^{1-1/d}$.
+Thus on convex sets one can take the shift in their Conjecture~1,
+\[
+       \left\lfloor C_d
+          \frac{d\omega_{d-1}}{2\omega_d^{1-2/d}}\,
+                    j^{1-1/d}\right\rfloor ,
+\]
+with some $0<C_d\le1$. No larger power of $j$ can hold for all $j$, even on the unit cube, see Section~\ref{sec:return}.
+
+\begin{theorem}\label{fixed}
+For every bounded nonempty open set $U$ of finite perimeter
+in dimension $d\ge2$ there exists $a_U>0$ such that
+\[
+                    G_U(k)\ge a_U P k^{d-1}\qquad(k>0).
+\]
+\end{theorem}
+
+This gives the order proposed by Safarov and Filonov
+\cite[Remark~4.3]{SF} for the class of finite-perimeter sets.
+Their Theorem~2.1 gives two-sided estimates of surface order
+asymptotically for smooth boundaries. There both counts are of the eigenvalues strictly below $k^2$. Freitas and Gama
+\cite[Theorem~A]{FG} obtained the shift of Conjecture~1 with $C_d=1$ at all indices above a threshold
+depending on the domain, if the domain is not a ball and satisfies a nonperiodicity condition on its
+billiard orbits. Their Theorem~3.5 is a planar version with the perimeter. At every index, with a constant depending
+on the domain, they obtained a shift of the smaller order $j^{1-3/d}$ on bounded Lipschitz domains in
+dimension $d\ge4$ \cite[Theorem~2.1]{FG}. Hu, Huang and Zou
+\cite[Corollary~1.4]{HHZ} give the sharp leading asymptotic
+of the largest shift with strict inequality on each fixed smooth planar domain,
+and a shift of order $\sqrt j$ at every index with a constant depending on the domain.
+In these results the constant or the threshold depends on the domain. In Theorem~\ref{main} the constant depends only on $d$,
+and the bound holds for every $j$.
+On convex domains Filonov \cite[Theorem~1.4]{Fil} obtains, with a non-strict comparison,
+a shift that is uniform in the index and grows exponentially with the dimension. We make no
+claim on the size of our constants as the dimension grows.
+
+\begin{theorem}\label{slab}
+Fix $H>0$. For every bounded nonempty open set $U$ in
+dimension $d\ge2$ and every $k>0$ such that $U$ lies in a
+slab of width $H/k$, that is, between two parallel hyperplanes at this distance,
+\[
+                        G_U(k)\ge c_{d,H} V k^d ,
+\]
+where $c_{d,H}>0$ depends only on $d,H$. No perimeter assumption
+is needed.
+\end{theorem}
+
+For domains in a layer Filonov \cite[Section~3.3, Theorem~3.5 and Lemma~3.21]{Fil} already used pairs of plane
+waves with opposite normal frequencies and obtained lower bounds for the shift. Theorem~\ref{slab} gives a bound
+proportional to the volume in every dimension $d\ge2$.
+
+We use the plane-wave form of Safarov
+\cite[Section~2.3, (2.7)--(2.9)]{Saf} with reversed sign.
+Our index comparison \eqref{index} is already his inequality (2.9), after the multiplicity of the Dirichlet
+eigenvalue is moved to the left-hand side. We include a direct proof, see also \cite[Lemma~3.1]{Fil}.
+New here are the quantitative pairing of the boundary representation with the volume representation of the kernel, the use of
+reflection to control short chords, two continuous caps of frequencies with an overlap bound from the heat kernel,
+and a uniform choice of boundary pieces after blow-up.
+The key estimate is a trace pairing in which the two
+frequencies stay away from coincidence and antipodality.
+This localizes the pairing in space. Short chords control
+the resulting error on convex domains of large inradius.
+A separate pair of spherical caps handles all remaining
+inradii. For fixed sets of finite perimeter, half-space
+limits on the reduced boundary suffice.
+
+\section{The plane-wave form}
+
+By dilation take $k=1$. From here on $p$ and $q$ are points of the sphere. Use surface measure $dp$ on the unit
+sphere $\mathbb S^{d-1}$, and on its complex $L^2$ space put
+\[
+ K(p,q)=(1-p\cdot q)\int_U e^{i(q-p)\cdot x}\,dx.
+\]
+For any measurable subset of the sphere, compression to that
+subset preserves the following three properties of $K$.
+It is self-adjoint, trace class, and of trace zero. In fact
+the volume formula integrates rank-one products with bounded
+trace norms and with diagonal sum zero. If $P<\infty$ we have
+the additional identity
+\[
+   K(p,q)=\frac1{2i}\int_{\partial U}
+         (q-p)\cdot n_x\,e^{i(q-p)\cdot x}\,dS_x .
+\]
+In boundary integrals $\partial U$ denotes the reduced boundary,
+$dS$ its $(d-1)$-dimensional Hausdorff measure and $n_x$ the
+measure-theoretic outer normal. On convex sets these are the
+ordinary boundary and normal up to surface null sets.
+The second identity follows by Gauss--Green. By De Giorgi's
+theorem (see \cite[Theorems~3.10 and 3.13]{DG}) we have
+\begin{equation}\label{tangent}
+  {\bf1}_{r(U-x)}\longrightarrow{\bf1}_{\{z:n_x\cdot z<0\}}
+       \quad\text{in }L^1_{\rm loc}\quad(r\to\infty)
+\end{equation}
+for surface-almost every reduced boundary point. The boundary formula
+integrates two rank-one terms, with sum of trace norms bounded
+by a dimensional constant per unit area and zero diagonal
+after summation. Henceforth $c_d,C_d$ in estimates may vary
+from line to line. They are not the constants of Section~1.
+
+Write $n_+(K)$ for the number of positive eigenvalues of $K$, with multiplicity. If $f$ is a sphere
+density and $v(x)=\int e^{ip\cdot x} f(p)\,dp$, then
+\[
+        \langle f,K f\rangle=\int_U(|v|^2-|\nabla v|^2).
+\]
+Such waves pair to zero in this form with $H^1_0(U)$ since
+$(1+\Delta)v=0$. Take a finite-dimensional space on which $K$ is strictly positive, and add its image
+to the span of all Dirichlet eigenfunctions with eigenvalue at most one. The sum is
+direct, the wave map is injective on that space, and the form
+is nonnegative on the sum. Its orthogonal projection onto the Neumann spectral subspace
+strictly below one is injective. Indeed a vector in the kernel
+would give equality in the form. Its spectral measure would
+be supported at one, and the strictly positive wave component
+would have to vanish. The vector itself would thus belong to both the Neumann
+and Dirichlet eigenspaces at one. Its zero extension
+would solve the free Helmholtz equation on all of $\mathbb R^d$
+by the weak Neumann identity, impossible for a nonzero $L^2$
+function by Fourier transform. This proves
+\begin{equation}\label{index}
+                       G_U(1)\ge n_+(K)
+\end{equation}
+for every bounded nonempty open $U$. The Dirichlet count is
+finite by comparison with an enclosing cube.
+
+\subsection{Convex geometry}
+Let $R$ be the inradius of a convex $U$. For the first part
+of Theorem~\ref{main} at $k=1$ our aim for large $R$ is
+\begin{equation}\label{goal}
+                             n_+(K)\ge c_d P .
+\end{equation}
+
+We recall a few facts about convex domains. Surface area is
+monotone by the projection formula, so
+\[
+ |\partial U\cap B_a(y)|_{d-1}\le C_d a^{d-1}.
+\]
+Here and below the left side denotes surface measure. Also
+$V\le RP\le d V$ by coarea on the inner parallel bodies and
+the divergence theorem about an incenter. Finally $U$ is
+contained in a slab of width $(d+1)R$. Indeed about an incenter
+the support function has minimum $R$ and the minimizing normals
+have zero in their convex hull, since strict separation would
+permit moving the center to increase the minimum by compactness.
+Take a convex combination of at most $d+1$ such normals giving
+zero, and one normal of coefficient at least $1/(d+1)$. The
+remaining support inequalities give depth at most $dR$ on the
+other side along that normal. Thus $\lambda_1\le1$ implies
+$R\ge\pi/(d+1)$ by the one-dimensional
+Dirichlet inequality across the slab.
+
+\section{Removing directions tangent to the boundary}
+
+For any $U$ of finite perimeter and $0<\delta<1/8$ choose a real even smooth $b_\delta$,
+between zero and one, vanishing on $[-\delta,\delta]$
+and equal to one for $|t|\ge 2\delta$. Define $K_\delta$
+by inserting $b_\delta(p\cdot n_x)b_\delta(q\cdot n_x)$ in
+the boundary formula for $K$. For convex $U$ we claim
+\begin{equation}\label{trunc}
+       \|K-K_\delta\|_1\le C_d\sqrt\delta\,P,\qquad
+                   \|K_\delta\|\le C_{d,\delta},
+\end{equation}
+using the trace norm and operator norm, respectively.
+For the first bound split the difference into two terms at each
+point of the boundary. Each rank-one product now has one factor
+supported on a spherical strip of measure $O_d(\delta)$.
+
+For the second bound, on convex sets, partition the boundary up to a null set according
+to the normal, into finitely many measurable pieces with normal
+diameter less than $\delta/4$. On one piece $S$, consider the map
+from sphere densities to $L^2(S)$ with kernel
+\[
+              a(p\cdot n_x)e^{ip\cdot x},
+            \qquad a(t)=b_\delta(t)\ \text{or}\ t b_\delta(t).
+\]
+For two distinct points $x,y$ on that piece, both
+$|n_x\cdot(x-y)|$ and $|n_y\cdot(x-y)|$ are at most
+$\delta |x-y|/4$ by the opposite signs from the support planes.
+The kernel of the map times its adjoint is an integral over $p$
+with phase $p\cdot(x-y)$. On the support of its amplitude $p$
+stays a fixed positive distance depending only on $\delta$ from
+both stationary directions $\pm(x-y)/|x-y|$. Repeated integration
+by parts on the sphere therefore bounds this kernel by
+$C_{d,\delta,m}(1+|x-y|)^{-m}$ for every $m$. Indeed one uses
+the spherical gradient of the normalized phase divided by its
+squared length, all amplitude derivatives being uniformly bounded.
+The area bound on balls and Schur's test give a uniform operator
+bound. The part of $K_\delta$ on $S$ is a sum of two products of
+these maps and their adjoints. Summing the finite list proves
+\eqref{trunc}.
+
+For the large inradius case it suffices now to prove $\|K\|_1\ge c_d P$. In fact
+$\Tr K_+=\|K\|_1/2$ by the zero trace. Testing against the positive
+spectral projection of $K$ and using \eqref{trunc} gives
+\[
+       c_d P/2\le C_{d,\delta}n_+(K)+C_d\sqrt\delta\, P .
+\]
+Choose $\delta$ sufficiently small after fixing $c_d$.
+
+\section{Pairing the boundary with the volume}\label{sec:pair}
+
+Fix $\delta_0=1/16$, put $b=b_{\delta_0}$, and choose a nonnegative
+smooth radial $w$ compactly supported in $1<|z|<\sqrt3$, positive
+at $|z|=\sqrt2$. For a measurable boundary subset $S$ write
+$K_{\delta,S}$ for $K_\delta$ integrated only over $S$.
+Consider the test operator
+\[
+                 B_S(p,q)=w(q-p)K_{\delta_0,S}(p,q).
+\]
+Inverse Fourier representation of $w$ makes this an integral
+of unitary conjugates of $K_{\delta_0,S}$ with integrable
+coefficients. Thus $\|B_S\|\le C_d\|K_{\delta_0,S}\|$ with
+the cutoffs fixed throughout.
+
+For a unit vector $n$ define a vector field and a scalar kernel
+by writing $h=q-p$ and setting
+\[
+ T(z,n)=\tfrac14\iint e^{ih\cdot z}w(h)(h\cdot n)h\,
+                  b(p\cdot n)b(q\cdot n)\,dp\,dq,\qquad
+ L(z,n)=-\operatorname{div}_z T(z,n).
+\]
+Both are real by symmetry and decay faster than any inverse
+power of $|z|$, uniformly in $n$. Indeed simultaneous
+stationarity on the two spheres would require $p,q$ parallel
+or antiparallel, excluded by the support of $w$. The gradient
+of the phase normalized by $|z|$ has norm bounded below on
+that compact support, so integration by parts applies as before.
+
+Using the boundary formula for $B_S$ and the volume formula
+for $K$, the Hilbert--Schmidt pairing becomes
+\begin{equation}\label{pair}
+ \Tr(KB_S)=\int_S\!\int_{\mathbb R^d}
+               L(z,n_x){\bf1}_U(x-z)\,dz\,dS_x .
+\end{equation}
+Indeed $B_S(p,q)K(q,p)$ has the factor
+$(h\cdot n_x)|h|^2/(4i)$ since $1-p\cdot q=|h|^2/2$.
+The corresponding half-space integral is
+\[
+ c_*=\int_{\{z:n\cdot z>0\}} L(z,n)\,dz
+                 =\int_{n^\perp} T(z,n)\cdot n\,dz .
+\]
+The last equality is the divergence theorem. This number
+is independent of $n$ and strictly positive. To see the sign put
+$n=e_d$ and project $p,q$ onto their first $d-1$ coordinates.
+On either hemisphere write $p=(p',\pm\sqrt{1-|p'|^2})$,
+with measure $dp'/|p_d|$, and similarly for $q$. The amplitudes
+are smooth and compactly supported away from the equators because
+of $b$. Fourier inversion in $q'-p'$ evaluates the sum of the four
+amplitude integrals at $q'=p'$ with factor $(2\pi)^{d-1}$.
+Every contribution is nonnegative by the square of $q_d-p_d$,
+and opposite signs give positivity near $|p'|=1/\sqrt2$.
+
+\subsection{Short chords of convex sets}
+
+For convex $U$ take $S=\partial U$ and write $B=B_S$, so that
+$\|B\|\le C_d$ by \eqref{trunc}. We claim
+\begin{equation}\label{pairconv}
+                  |\Tr(KB)-c_*P|\le C_d P/R .
+\end{equation}
+Write $z=t\theta$ with $t>0$ and $\theta$ on the sphere.
+By support planes the indicator in \eqref{pair} is at most
+$\mathbf1_{\{n_x\cdot\theta>0\}}$. For any $m$ we have
+\[
+        |L(t\theta,n)|\le C_{d,m}|n\cdot\theta|(1+t)^{-m}.
+\]
+Indeed $L$ is odd under reflection of $z$ across $n^\perp$,
+by the factor $h\cdot n$ after taking the divergence and
+the evenness of $b$. When $|n\cdot\theta|\le1/2$, apply
+the mean value theorem from that hyperplane and the same rapid
+decay estimate for the first derivatives, since the segment
+stays at distance at least $t/2$ from zero. Otherwise the
+bound follows by decay alone.
+
+For fixed $\theta$, project $U$ onto $\theta^\perp$, obtaining
+$D$, and let $\ell$ be the length of its chords parallel to
+$\theta$ on $D$. Where $n_x\cdot\theta>0$, the point $x$
+is an upper endpoint, with projection in $D$ up to a null set
+since $\partial D$ has zero $(d-1)$-dimensional volume. Projection is one-to-one there, with
+area Jacobian $n_x\cdot\theta$. Thus the area formula bounds the integral of
+$n_x\cdot\theta$ over the points $x$ with $n_x\cdot\theta>0$ and $x-t\theta\notin U$ by $|\{y\in D:\ell(y)\le t\}|$.
+The function $\ell$ is concave by convexity and is at least
+$2R$ at the projection $y_0$ of an incenter. For $0<t<2R$ it
+therefore exceeds $t$ on
+$y_0+(1-t/(2R))(D-y_0)$, since it is positive on $D$.
+It follows for all $t>0$ that
+\[
+       |\{y\in D:\ell(y)\le t\}|\le C_d |D|t/R\le C_d Pt/R.
+\]
+Integration against $C_{d,m}(1+t)^{-m}t^{d-1}\,dt\,d\theta$
+with $m>d+1$ proves \eqref{pairconv}.
+Trace duality now gives $\|K\|_1\ge c_d P$ whenever
+$R$ exceeds a dimensional threshold $R_0$.
+
+\section{A pair of caps for sets in a slab}
+
+For Theorem~\ref{slab}, scale to $k=1$ and take coordinates
+with $0<x_d<H$ throughout $U$. Fix a small $\tau>0$ such that
+$2\tau H<1$ and $\tau<1/4$. Take two unit vectors $p_0,q_0$
+with the same tangential component and normal components
+$-\tau/2,\tau/2$, respectively. Let $C$ be the union of two
+small open caps about them with $|p_d|>\tau/4$ on both.
+The compression $K_C$ of $K$ to $L^2(C)$ has uniformly bounded
+operator norm. Indeed for each height the plane-wave extension
+into the transverse plane has squared norm bounded by $C_d/\tau$
+times the squared input norm by the hemisphere parametrization
+and Plancherel. This also applies to each derivative by multiplying
+the density by $i p_j$. Integrate over the slab.
+
+The map $(p,q)\mapsto q-p$ on the caps is a submersion at
+$(p_0,q_0)$ since their tangent planes span $\mathbb R^d$.
+Thus the pushforward of product surface measure dominates a
+positive multiple of Lebesgue measure on a small ball about
+$\tau e_d$, by smooth coordinates on a neighborhood of that
+pair. Also $1-p\cdot q=|p-q|^2/2$ there is bounded below.
+Choose $0<\eta<\tau/2$ sufficiently small. Writing
+$\widehat\chi(z)=\int_U e^{iz\cdot x}\,dx$, we have
+\[
+ \|K_C\|_{\mathrm{HS}}^2\ge c_{d,H}
+    \int_{|t-\tau|<\eta}\int_{|z'|<\eta}
+                           |\widehat\chi(z',t)|^2\,dz'\,dt .
+\]
+Take a nonnegative even smooth nonzero function $\psi$ supported
+in the tangential ball of radius $\eta/2$. Up to a constant,
+$\psi*\psi$ is bounded by the indicator of the ball of radius
+$\eta$. Inserting it as weight gives the inner integral a lower
+bound by a positive multiple of
+\[
+          \int_U\int_U \cos(t(x_d-y_d))
+                      |\widehat\psi(x'-y')|^2\,dx\,dy .
+\]
+Here $\cos(t(x_d-y_d))\ge\cos(1)>0$ throughout the slab and
+$\widehat\psi$ is bounded away from zero near the origin.
+We claim that for all $|z|\le1$,
+\[
+        |U\cap(U+z)|\ge c_d N_D^{\le}(1).
+\]
+Indeed each normalized Dirichlet eigenfunction $u_i$ with
+eigenvalue at most one, extended by zero, satisfies
+$\|u_i-u_i(\cdot-z)\|_2\le|z|\|\nabla u_i\|_2\le1$.
+The real part of its inner product with its translate is at
+least $1/2$. Sum over an orthonormal family of all these modes
+and use Cauchy--Schwarz in the index. The density $\sum_i|u_i|^2$
+is at most $e(4\pi)^{-d/2}$ by Dirichlet heat kernel domination
+at time one. This proves the claim. Integrating in the
+displacement $z=x-y$ near zero now gives
+$\|K_C\|_{\rm HS}^2\ge c_{d,H}N_D^{\le}(1)$.
+The compression has trace zero. Since its positive index
+cannot exceed that of $K$, we obtain
+\[
+ 2\|K_C\|^2 G_U(1)\ge
+  2\|K_C\|\,\Tr (K_C)_+\ge\|K_C\|_{\rm HS}^2 .
+\]
+In this argument we can assume $N_N^{<}(1)<\infty$, the other
+case being immediate. Thus $G_U(1)\ge c_{d,H}N_D^{\le}(1)$.
+
+Also $N_N^{<}(1)\ge c_d V$. Indeed evaluate the form
+$\int_U(|u|^2-|\nabla u|^2)$ on the waves $e^{ip\cdot x}$,
+$|p|<1$, and integrate with measure $dp/(2\pi)^d$.
+This gives $V\int_{|p|<1}(1-|p|^2)\,dp/(2\pi)^d$.
+By the spectral theorem the form is at most the squared
+norm of the projection below one, and Plancherel bounds
+the integrated contribution of each orthonormal mode by one.
+Combining the two inequalities yields $G_U(1)\ge c_{d,H}V$,
+proving Theorem~\ref{slab} by scaling.
+
+For convex sets at unit frequency with $\lambda_1\le1$
+and $R\le R_0$ we may take $H=(d+1)R_0$ and have
+$V\ge RP/d\ge c_dP$. This proves the remaining count bound
+of Theorem~\ref{main}.
+
+\section{Return to the eigenvalues}\label{sec:return}
+
+At $k=\sqrt{\lambda_j}$ scale the domain by $k$ to use the unit
+energy bound. The Dirichlet count through $\lambda_j$ is at least
+$j$, and $j\le C_d V k^d$ by the bound with the heat kernel of $\mathbb R^d$ at time
+$k^{-2}$. At least $j+c_d P k^{d-1}$ Neumann eigenvalues are
+strictly smaller than $\lambda_j$. This gives Theorem~\ref{main}
+with the claimed indexing, including at multiple eigenvalues.
+For the power of $j$ alone the exponent cannot be increased
+even on the unit cube. There the closed Dirichlet and Neumann counts are the positive and
+nonnegative orthant lattice counts, respectively, and their
+difference at a common closed cutoff is $O_d((1+k)^{d-1})$
+from the coordinate hyperplanes. Let $j$ be the largest index with $\lambda_j=k^2$.
+If $\mu_{j+p}\le\lambda_j$, then $j+p$ is at most the closed Neumann count, so $p=O_d((1+k)^{d-1})$. By the elementary
+leading volume law $j$ is of order $k^d$, and thus $p=O_d(j^{1-1/d})$ at these indices.
+
+\section{Fixed sets of finite perimeter}
+
+We prove Theorem~\ref{fixed}. Fix $U$ and use the unit-frequency
+operators on $rU$ for $r=k$. Write $K^{(r)}$ for the operator,
+$P_r=r^{d-1}P$ and $|S|_{d-1}$ for the area of a boundary piece.
+We explain how to retain the operator norm estimate on most
+of the reduced boundary, uniformly in $r$.
+
+For any $0<\delta<1/8$ and $\eta>0$, there exists a union $S$
+of finitely many disjoint measurable pieces with
+$|\partial U\setminus S|_{d-1}\le\eta P$ and
+\begin{equation}\label{fixedcut}
+   \|K^{(r)}_{\delta,rS}\|\le C_{U,\delta,\eta},\qquad
+   \|K^{(r)}-K^{(r)}_{\delta,rS}\|_1
+                           \le C_d(\eta+\sqrt\delta)P_r .
+\end{equation}
+In fact, put $\beta=\delta/4$. On each piece we can arrange
+\[
+            |n_x\cdot(y-x)|\le\beta |y-x|
+               \qquad\text{for every pair }x,y\text{ on it}.
+\]
+We prove this using only \eqref{tangent}. Choose $\varepsilon>0$ so small that
+$\varepsilon(2^d+1)<\omega_d(\beta/2)^d/2$. Outside a set of
+area at most $\eta P$, the symmetric difference of $U$ with
+the inner tangent half-space at $x$, inside $B_t(x)$, has
+volume at most $\varepsilon t^d$ for every $0<t<t_0$, with
+$t_0$ uniform on the retained set. This follows by taking
+successively smaller upper cutoffs in the limit, testing rational
+radii by continuity. If
+$h=|x-y|<t_0/2$ and $|n_x\cdot(y-x)|>\beta h$, then
+$B_{\beta h/2}(y)\subset B_{2h}(x)$ lies entirely on one side
+of the tangent plane at $x$. The half-space at $y$ divides this
+ball equally, contradicting the two error bounds. Partition the
+retained set into finitely many pieces of diameter less than
+$t_0/2$ and normal diameter less than $\beta$.
+
+On each such piece projection perpendicular to a fixed normal
+of the piece has Lipschitz inverse with constant at most
+$(1-4\beta^2)^{-1/2}$, by the chord estimate. The area in
+any ball of radius $a$ is therefore bounded by $C_d a^{d-1}$.
+Both estimates persist under dilation. The same integration
+by parts and Schur estimate as in \eqref{trunc} prove the
+operator bound in \eqref{fixedcut}, with the finite number
+of pieces allowed in its constant. The discarded part costs
+at most $C_d\eta P_r$ in trace norm by the rank-one formula.
+The tangential strip costs at most $C_d\sqrt\delta\,P_r$.
+
+First take $\delta=\delta_0$, $\eta=1/2$, and form $B_{rS}$
+on $rU$. Its norm stays bounded. By \eqref{pair},
+\[
+ \frac{\Tr(K^{(r)} B_{rS})}{r^{d-1}}
+  =\int_S\!\int_{\mathbb R^d}L(z,n_x)
+                  {\bf1}_{U}(x-z/r)\,dz\,dS_x
+    \longrightarrow c_* |S|_{d-1}.
+\]
+Indeed \eqref{tangent} applies on each fixed ball in $z$,
+and the integrable uniform bound on $L$ controls the tail
+and permits dominated convergence in $x$. This proves
+$\|K^{(r)}\|_1\ge b_U P_r$ with $b_U>0$ for all large $r$.
+Now choose new $\delta,\eta$ so small that the trace error
+in \eqref{fixedcut} is at most $b_U P_r/4$. Testing against
+the positive spectral projection as before yields
+$n_+(K^{(r)})\ge c_U P_r$ for large $r$, with $c_U>0$.
+For every $r>0$ the continuous kernel $K^{(r)}$ is nonzero
+since the Fourier transform of the indicator is nonzero
+near zero and the sphere has arbitrarily close distinct points.
+Zero trace implies $n_+(K^{(r)})\ge1$, covering bounded $r$
+after decreasing the constant. The index comparison then
+proves Theorem~\ref{fixed}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\small
+\begin{thebibliography}{99}
+\bibitem{FG} P. Freitas and M. Gama,
+\emph{On the (growing) gap between Dirichlet and Neumann eigenvalues},
+\href{https://arxiv.org/abs/2405.18079v2}{arXiv:2405.18079v2} (June 2025).
+\bibitem{Fil} N. Filonov,
+\emph{Inequalities between Dirichlet and Neumann eigenvalues in large dimensions},
+\href{https://arxiv.org/abs/2606.30120v2}{arXiv:2606.30120v2}.
+\bibitem{Saf} Y. Safarov,
+\emph{Lower bounds for the counting function of integral operators},
+\href{https://arxiv.org/abs/1308.4078}{arXiv:1308.4078}.
+\bibitem{DG}
+R. Caniato, \emph{De Giorgi's structure theorem}, ETH Z\"urich
+lecture notes, 12 March 2020,
+\href{https://metaphor.ethz.ch/x/2020/fs/401-4530-20L/riccardo.pdf}{Section 3}.
+\bibitem{HHZ} H. Hu, L.-H. Huang and W. Zou,
+\emph{Ivrii's conjecture and the two-term Weyl law in the plane},
+\href{https://arxiv.org/abs/2612.30032v1}{arXiv:2612.30032v1}.
+\bibitem{SF} Yu. G. Safarov and N. D. Filonov,
+\emph{Asymptotic estimates of the difference between the Dirichlet
+and Neumann counting functions}, Funct. Anal. Appl.
+\textbf{44} (2010), 286--294,
+\href{https://doi.org/10.1007/s10688-010-0039-5}{doi:10.1007/s10688-010-0039-5}.
+\end{thebibliography}
+\end{document}
