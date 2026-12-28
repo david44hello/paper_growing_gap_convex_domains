@@ -1,0 +1,18 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "Gap.Paper.theorem_1_1",
+    "Gap.Paper.theorem_1_2",
+    "Gap.Paper.theorem_1_3",
+    "Gap.Paper.corollary_planar",
+    "Gap.Paper.corollary_dimension"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

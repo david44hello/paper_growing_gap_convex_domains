@@ -1,0 +1,87 @@
+version: v0.4
+project:
+  name: Growing Neumann–Dirichlet gaps on convex sets, fixed sets of finite perimeter and sets in slabs
+  description: On every bounded nonempty open convex set in dimension d ≥ 2, a growing shift of the Neumann index preserves strict comparison with the Dirichlet eigenvalue at every positive rank. Its size before taking the integer part is a positive dimension-dependent constant times P (j/V)^(1−1/d), where P is perimeter and V is volume. No higher power works even on the unit cube. Each fixed bounded nonempty open set of finite perimeter has a surface-order count bound with a constant depending on the set. For every H > 0 and k > 0, bounded nonempty open sets in a slab of width H/k have a count gap of at least c V k^d with c > 0 depending only on d and H. Theorem 1.1 gives the uniform convex count bound and strict shift. Section 1 gives the normalized forms of Conjecture 2 and the convex case of Conjecture 1. Section 6 bounds the closed count excess and all admissible shifts on the unit cube and proves optimality of the exponent. Theorem 1.2 gives the count bound at all positive frequencies for each fixed finite-perimeter set. Theorem 1.3 gives the volume bound for slabs without a perimeter restriction. All six results use variational definitions and require no additional proof hypotheses. There is no separate identification with abstract Neumann spectral projections and no claim to the exact lattice formulas for the cube counts. The registry comparison covers Theorems 1.1, 1.2 and 1.3 and both normalized shifts on convex sets. The proof of sharpness on the unit cube is included in the library and is outside this comparison.
+  authors: [Dave Goel]
+  license: CC-BY-NC-SA-4.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.SP, math.AP]
+  msc2020: [35P15, 35P20, 35J05, 47A75]
+sources:
+- title: Freitas and Gama's (2025) Growing Gap Conjecture Holds for Convex Domains
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25661361
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25661361
+  relationship: formalizes
+  note: Version 1 has DOI 10.5281/zenodo.25661362. Numbering follows that version.
+related_formalizations:
+- id: https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  relationship: builds-on
+  note: TauCeti supplies results on bounded variation, orthogonal projection, isoperimetry, Sobolev spaces and the analytic foundations of the heat kernel.
+- id: https://github.com/google-deepmind/formal-papers/tree/da9b15ab8c9721efc19d9b9763e6ece65ddc7db7
+  relationship: builds-on
+  note: PaperLib supplies bounded-domain heat kernels, box sine modes and a cosine energy inequality. The new proofs establish the growing spectral gap. Cube sharpness is proved separately in the library.
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: Growing Neumann–Dirichlet gaps on convex sets, fixed sets of finite perimeter and sets in slabs
+  abstract: On every bounded nonempty open convex set in dimension d ≥ 2, a growing shift of the Neumann index preserves strict comparison with the Dirichlet eigenvalue at every positive rank. Its size before taking the integer part is a positive dimension-dependent constant times P (j/V)^(1−1/d), where P is perimeter and V is volume. No higher power works even on the unit cube. Each fixed bounded nonempty open set of finite perimeter has a surface-order count bound with a constant depending on the set. For every H > 0 and k > 0, bounded nonempty open sets in a slab of width H/k have a count gap of at least c V k^d with c > 0 depending only on d and H. The registry comparison covers Theorems 1.1, 1.2 and 1.3 and both normalized shifts on convex sets. The proof of sharpness on the unit cube is included in the library and is outside this comparison.
+status:
+  scope: The third-party sources are 2,212 TauCeti modules and 23 PaperLib modules, credited separately in THIRD_PARTY.md. Theorem 1.1 gives the uniform convex count bound and strict shift. Section 1 gives the normalized forms of Conjecture 2 and the convex case of Conjecture 1. Section 6 bounds the closed count excess and all admissible shifts on the unit cube and proves optimality of the exponent. Theorem 1.2 gives the count bound at all positive frequencies for each fixed finite-perimeter set. Theorem 1.3 gives the volume bound for slabs without a perimeter restriction. All six results use variational definitions and require no additional proof hypotheses. There is no separate identification with abstract Neumann spectral projections and no claim to the exact lattice formulas for the cube counts. The registry comparison covers Theorems 1.1, 1.2 and 1.3 and both normalized shifts on convex sets. The proof of sharpness on the unit cube is included in the library and is outside this comparison.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Gemini, ChatGPT]
+    tool_setup: "Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: The Dirichlet values use smooth compactly supported test functions. The Neumann values use finite-dimensional trials in the full weak Sobolev space. A lower bound on the open Neumann rank is expressed by quantifying over all its finite upper bounds. This includes infinite rank. The proofs work directly with the variational quantities. No separate equivalence with spectral projections of an abstract Neumann operator is claimed. For the cube the count bound holds at every real frequency k ≥ 0. The upper bound for a successful shift holds at every positive rank, including the terminal indices used in Section 6. The proof uses one-sided spectral estimates at integer radii. It does not assert the exact lattice formulas for both counts.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: Gap.Paper
+  statements:
+  - source: Theorem 1.1. In each dimension d ≥ 2 two positive constants work for all bounded nonempty open convex sets of perimeter P and volume V. For k > 0 with k² at least the first Dirichlet eigenvalue, the Neumann count below k² exceeds the Dirichlet count through k² by at least c P k^(d−1). At every positive rank j the Neumann value at j plus the integer part of c′ P (j/V)^(1−1/d) is strictly below the j-th Dirichlet eigenvalue.
+    lean: Gap.Paper.theorem_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 1.2. In each dimension d ≥ 2, for each bounded nonempty open set of finite perimeter P a positive constant depending on the set works for every k > 0. The Neumann rank below k² exceeds the Dirichlet count through k² by at least a P k^(d−1). The Neumann rank may be infinite.
+    lean: Gap.Paper.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 1.3. Fix a dimension d ≥ 2 and H > 0. Let U be a bounded nonempty open set of volume V with k > 0. If U lies between parallel hyperplanes at distance H/k, the Neumann rank below k² exceeds the Dirichlet count through k² by at least c V k^d for a positive constant depending only on d and H. The Neumann rank may be infinite. No perimeter assumption is needed.
+    lean: Gap.Paper.theorem_1_3
+    module: RegistryChallenge
+    status: proved
+  - source: Section 1, Conjecture 2. One constant 0 < C ≤ 1/2 works for every bounded nonempty open convex planar set of perimeter P and area V. For every integer j ≥ 1 the Neumann value at j plus the integer part of C P √(j/(π V)) is strictly below the j-th Dirichlet eigenvalue.
+    lean: Gap.Paper.corollary_planar
+    module: RegistryChallenge
+    status: proved
+  - source: Section 1, convex case of Conjecture 1. In each dimension d ≥ 2 one constant 0 < C ≤ 1 works for every bounded nonempty open convex set. For every integer j ≥ 1 the Neumann value at j plus the integer part of C d ω_{d−1} j^(1−1/d) / (2 ω_d^(1−2/d)) is strictly below the j-th Dirichlet eigenvalue. Here ωₘ denotes the volume of the m-dimensional unit ball.
+    lean: Gap.Paper.corollary_dimension
+    module: RegistryChallenge
+    status: proved

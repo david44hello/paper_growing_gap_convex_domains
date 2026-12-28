@@ -1,0 +1,7 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Theorem 1.1	Section 1	Gap.Paper.theorem_1_1	PROVED	No extra hypotheses.	yes
+Theorem 1.2	Section 1	Gap.Paper.theorem_1_2	PROVED	No extra hypotheses.	yes
+Theorem 1.3	Section 1	Gap.Paper.theorem_1_3	PROVED	No extra hypotheses.	yes
+Conjecture 2 — Strict planar shift	Section 1	Gap.Paper.corollary_planar	PROVED	No extra hypotheses.	yes
+Conjecture 1 — Strict dimension-dependent shift on convex sets	Section 1	Gap.Paper.corollary_dimension	PROVED	No extra hypotheses.	yes
+Optimality — No higher power on the open unit cube	Section 6	Gap.Paper.cube_optimality	PROVED	Proved in the library without extra hypotheses. Outside the registry comparison.	no
