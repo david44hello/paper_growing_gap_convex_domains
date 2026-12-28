@@ -36,6 +36,7 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -60,8 +61,9 @@ Removing directions close to tangency converts this estimate into a lower bound 
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/JMRZQ.SLGXT}{mathpreprints.org/JMRZQ.SLGXT} and \href{https://github.com/david44hello/paper_growing_gap_convex_domains/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 16:35 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25661362}{doi:10.5281/zenodo.25661362} (latest \href{https://doi.org/10.5281/zenodo.25661361}{25661361}) \textperiodcentered{} \href{https://github.com/david44hello/paper_growing_gap_convex_domains/tree/v1}{GitHub v1}
+\item \textbf{2026-12-28, 13:40 UTC} --- v2: \href{https://github.com/david44hello/paper_growing_gap_convex_domains/tree/v2}{GitHub v2}
 \end{itemize}}
-\footnotetext[2]{Lean formalization forthcoming.}
+\footnotetext[2]{\raggedright\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean source link (when available):\\\url{https://github.com/david44hello/paper_growing_gap_convex_domains/tree/main/lean}}
 \setcounter{footnote}{2}
 
 \section{Introduction and results}
@@ -179,6 +181,8 @@ the resulting error on convex domains of large inradius.
 A separate pair of spherical caps handles all remaining
 inradii. For fixed sets of finite perimeter, half-space
 limits on the reduced boundary suffice.
+
+After the posting of the initial version, we learned that Perreault~\cite{PerStar} also proved a high-energy version of the growing gap on smooth star-shaped domains. Our proof was found independently, and this paper settles Freitas and Gama's Growing Gap Conjecture for all convex domains at every rank without smoothness, which Perreault's high-energy bounds do not settle. More specifically, for each fixed bounded smooth strictly star-shaped domain in $\mathbb R^d$, $d\ge2$, Perreault~\cite{PerStar} obtains asymptotic Dirichlet and Neumann P\'olya inequalities at high energies, with explicit fractions of the Weyl boundary term (at least one third without periodic-orbit hypotheses). Together, these two bounds imply a growing gap of surface order above a domain-dependent energy threshold on these domains, which need not be convex. Theorem~\ref{main} applies to every bounded convex domain without any smoothness assumption. It gives a strict shift at every rank $j\ge1$, with constants depending only on $d$, thereby settling Conjecture~2 and the convex case of Conjecture~1; it does not, however, give explicit fractions of the boundary term. Theorems~\ref{fixed} and~\ref{slab} also treat arbitrary bounded open sets of finite perimeter at all frequencies, as well as arbitrary bounded open sets in thin slabs.
 
 \section{The plane-wave form}
 
@@ -594,5 +598,9 @@ lecture notes, 12 March 2020,
 and Neumann counting functions}, Funct. Anal. Appl.
 \textbf{44} (2010), 286--294,
 \href{https://doi.org/10.1007/s10688-010-0039-5}{doi:10.1007/s10688-010-0039-5}.
+\bibitem{PerStar} M. Perreault,
+\emph{Asymptotic Dirichlet and Neumann P\'olya Bounds for All Smooth Strictly Star-Shaped Domains in All Dimensions via Conformal Exterior Metrics},
+preprint, December 21, 2026,
+\href{https://doi.org/10.5281/zenodo.25467547}{doi:10.5281/zenodo.25467547}.
 \end{thebibliography}
 \end{document}

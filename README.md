@@ -1,9 +1,8 @@
 # Freitas and Gama's (2025) Growing Gap Conjecture Holds for Convex Domains
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-28)  
 **Permanent record:** https://mathpreprints.org/JMRZQ.SLGXT  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25661362  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25661361
 
 ## Abstract
@@ -22,11 +21,13 @@ Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_growing_
 
 ## Contents
 
-- `paper/growing_gap_convex_domains_v1.pdf`: the paper (v1, 8 pages).
-- `paper/growing_gap_convex_domains_v1.tex`: its LaTeX source.
+- `paper/growing_gap_convex_domains_v2.pdf`: the paper (v2, 8 pages).
+- `paper/growing_gap_convex_domains_v2.tex`: its LaTeX source.
 - `lean/`: the Lean 4 formalization (see [`lean/README.md`](lean/README.md) and [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv)).
 - `LICENSE`, `NOTICE`, `third_party/`: license terms and preserved third-party attributions.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
